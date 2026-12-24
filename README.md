@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # 🚀 Internship 2026
@@ -11,7 +10,7 @@
 
 **Welcome to my Internship Repository!**
 
-This repository contains my daily internship tasks, practical exercises, code, and learning progress throughout 2026.
+This repository documents my daily internship work, practical exercises, source code, and learning progress throughout 2026.
 
 </div>
 
@@ -21,74 +20,77 @@ This repository contains my daily internship tasks, practical exercises, code, a
 
 Hi, I'm **Anish Shaikh**, a BCA student and aspiring Full Stack Developer.
 
-I created this repository to document my internship journey, improve my programming skills, and showcase my practical work through GitHub.
-
 - 🎓 Education: Bachelor of Computer Applications (BCA)
-- 💻 Interest: Web Development & Software Development
-- 🌱 Currently learning: New technologies and practical development skills
+- 💻 Interests: Web development and software development
 - 🎯 Goal: Become a skilled Full Stack Developer
 
-## 📅 Daily Internship Work
+## 📚 Learning Tracks
 
-| Day | Folder | Description |
+| Track | Coverage | What is included |
 |---|---|---|
-| 📘 Day 1 | [View Day 1](./Day-1/) | First-day tasks and learning |
-| 📗 Day 2 | [View Day 2](./Day-2/) | Daily practice and exercises |
-| 📙 Day 3 | [View Day 3](./Day-3/) | Practical work and coding |
-| 📕 Day 4 | [View Day 4](./Day-4/) | Tasks and skill development |
-| 📒 Day 5 | [View Day 5](./Day-5/) | Daily progress and practice |
+| [Original daily tasks](./Day-1/) | Existing Days 1–5 | Earlier daily internship work (preserved) |
+| [JavaScript](./01-JavaScript/) | Days 1–6 | Fundamentals, closures, arrays, objects, async JavaScript, browser storage and API explorer |
+| [React](./02-React/) | Days 1–11 | React fundamentals, hooks, forms, storage, APIs, routing, TailwindCSS, catalogue, Context and performance |
 
-## 🛠️ Skills & Technologies
+### JavaScript — Days 1–6
 
-The technologies and skills used in this repository will be documented as I progress through my internship.
+See [01-JavaScript/README.md](./01-JavaScript/README.md) for run instructions and the day-by-day solution map.
 
-- Programming and problem-solving
-- Web development fundamentals
-- Practical coding exercises
-- Git and GitHub
-- Project organization and documentation
+- Runnable Node.js examples in `01-JavaScript/solutions/`
+- Persistent browser Task Manager in `01-JavaScript/projects/day-05-task-manager/`
+- GitHub API Explorer in `01-JavaScript/projects/day-06-api-explorer/`
+
+### React — Days 1–11
+
+See [02-React/README.md](./02-React/README.md) for setup instructions, routes and the complete day-by-day implementation map.
+
+```bash
+cd 02-React
+npm install
+npm run dev
+npm run build
+```
+
+The React project includes URL-backed catalogue search/filter/sort/pagination, nested routes, a Context + reducer cart, form validation, API states, localStorage tasks, and custom hooks.
 
 ## 📂 Repository Structure
 
 ```text
 internship-2026/
-│
-├── Day-1/
-├── Day-2/
-├── Day-3/
-├── Day-4/
-├── Day-5/
-│
+├── Day-1/ ... Day-5/                 # Existing daily work (preserved)
+├── 01-JavaScript/
+│   ├── solutions/                    # Days 1–6 JavaScript solutions
+│   └── projects/                     # Browser Task Manager + API Explorer
+├── 02-React/
+│   ├── src/                          # React app, hooks and styling
+│   └── README.md                     # Setup, routes and day mapping
 └── README.md
 ```
 
+## 🛠️ Technologies
+
+JavaScript (ES6+), HTML, CSS, React, React Router, Tailwind CSS 4, Vite, Git and GitHub.
+
+## 🧪 Verification Notes
+
+Run the JavaScript examples with Node.js 18 or later. Run the React production build with `npm run build` from `02-React/`. The API exercises require internet access. React DevTools Profiler screenshots and machine-specific performance measurements should be captured locally; none are represented as pre-recorded evidence.
+
 ## 🎯 Internship Goals
 
-- Strengthen my technical knowledge.
-- Complete daily assignments and practical tasks.
-- Improve coding and debugging skills.
-- Learn industry-relevant development practices.
-- Build projects and maintain a consistent GitHub portfolio.
+- Complete practical assignments and understand the underlying concepts.
+- Improve problem-solving, debugging and code organization.
+- Build accessible, responsive interfaces.
+- Practice reusable components, immutable state and API error handling.
+- Maintain clear documentation and a consistent GitHub portfolio.
 
-## 📈 My Learning Journey
+## 🤝 Connect
 
-I believe that consistent practice and hands-on experience are essential for becoming a better developer. This repository represents my progress, learning, and development throughout my 2026 internship.
-
-## 🤝 Connect With Me
-
-<p align="left">
-<a href="https://github.com/anishshaikh1412">
-<img src="https://img.shields.io/badge/GitHub-Anish%20Shaikh-181717?style=for-the-badge&logo=github" />
-</a>
-</p>
+[GitHub — Anish Shaikh](https://github.com/anishshaikh1412)
 
 ---
 
 <div align="center">
 
-### ⭐ Thanks for Visiting!
-
-**Keep Learning • Keep Building • Keep Growing 🚀**
+### ⭐ Keep Learning • Keep Building • Keep Growing 🚀
 
 </div>
-
