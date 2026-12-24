@@ -1,9 +1,9 @@
 # Internship 2026 — Daily Tasks
 
-This repository is organized into only two learning folders:
+The repository root is intentionally kept simple: only the two learning tracks and this README.
 
-- **[JavaScript](./JavaScript/)** — Day-1 to Day-6. Each day has its own folder and every task has a separate file.
-- **[React](./React/)** — Day-1 to Day-11. Each day has its own folder with separate Task-1.jsx and Task-2.jsx components.
+- **[JavaScript](./JavaScript/)** — Day-1 through Day-6. Each day has its own folder; individual exercises are separate `.js` files, with HTML/CSS alongside browser-based tasks where required.
+- **[React](./React/)** — Day-1 through Day-11 currently present in the repository. Each day has its own folder and task components are separate `.jsx` files.
 
 ## Folder layout
 
@@ -11,14 +11,21 @@ This repository is organized into only two learning folders:
 internship-2026/
 ├── JavaScript/
 │   ├── Day-1/
-│   │   ├── Task-1...js
-│   │   └── Task-2...js
+│   ├── Day-2/
 │   └── ... Day-6/
-└── React/
-    ├── Day-1/
-    │   ├── Task-1.jsx
-    │   └── Task-2.jsx
-    └── ... Day-11/
+├── React/
+│   ├── Day-1/
+│   ├── Day-2/
+│   └── ... Day-11/
+└── README.md
 ```
 
-Open the relevant day folder to find each individual task. Browser-based JavaScript exercises include their own HTML/CSS/JS files. For the React workspace, run `npm install` and `npm run dev` from the `React/` directory.
+Run the React workspace from its folder:
+
+```bash
+cd React
+npm install
+npm run dev
+```
+
+Note: React Day-12 onward has not yet been added. The day folders currently in GitHub should not be mistaken for a complete import of every source assignment.
