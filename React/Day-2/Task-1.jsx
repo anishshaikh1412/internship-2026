@@ -1,2 +1,2 @@
 import React,{useState} from "react";
-export default function Task1(){const [count,setCount]=useState(0);return <section className="panel"><h2>Task 1 · State counter</h2><div className="counter"><button onClick={()=>setCount(c=>c-1)}>−</button><strong>{count}</strong><button onClick={()=>setCount(c=>c+1)}>+</button></div><button className="secondary" onClick={()=>setCount(0)}>Reset</button></section>;}
+export default function Task1(){const [count,setCount]=useState(0);return <section className="panel"><h2>Counter with functional state updates</h2><p aria-live="polite">Count: {count}</p><button onClick={()=>setCount(c=>c-1)}>−</button> <button onClick={()=>setCount(c=>c+1)}>+</button> <button onClick={()=>setCount(0)}>Reset</button></section>}

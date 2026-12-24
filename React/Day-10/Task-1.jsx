@@ -1,2 +1,5 @@
-import React,{createContext,useContext,useState} from "react";const ThemeContext=createContext("light");function ThemeLabel(){const theme=useContext(ThemeContext);return <p>Current shared theme: <strong>{theme}</strong></p>;}
-export default function Task1(){const [theme,setTheme]=useState("light");return <ThemeContext.Provider value={theme}><section className="panel"><h2>Task 1 · Context API</h2><button className="secondary" onClick={()=>setTheme(t=>t==="light"?"dark":"light")}>Toggle theme</button><ThemeLabel/></section></ThemeContext.Provider>;}
+import React,{createContext,useContext,useReducer} from "react";
+const Cart=createContext(null);function reducer(state,action){switch(action.type){case"add":return [...state,action.item];case"remove":return state.filter((_,i)=>i!==action.index);default:return state}}
+function CartProvider({children}){const [items,dispatch]=useReducer(reducer,[]);return <Cart.Provider value={{items,dispatch}}>{children}</Cart.Provider>}
+function Shop(){const {items,dispatch}=useContext(Cart);return <><button onClick={()=>dispatch({type:"add",item:"Product "+(items.length+1)})}>Add product</button><ul>{items.map((x,i)=><li key={i}>{x} <button onClick={()=>dispatch({type:"remove",index:i})}>Remove</button></li>)}</ul><p>Cart count: {items.length}</p></>}
+export default function Task1(){return <section className="panel"><h2>Context and useReducer cart</h2><CartProvider><Shop/></CartProvider></section>}

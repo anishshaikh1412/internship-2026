@@ -1,2 +1,2 @@
-import React from "react";
-export default function Task2(){return <section className="panel"><h2>Task 2 · Reusable UI card</h2><article className="product-card"><p className="eyebrow">RESPONSIVE COMPONENT</p><h3>Consistent design tokens</h3><p>Reuse spacing, colors and typography from the shared stylesheet.</p></article></section>;}
+import React,{useState} from "react";
+export default function Task2(){const [open,setOpen]=useState(false);return <section className="panel"><h2>Accessible responsive navigation pattern</h2><button aria-expanded={open} aria-controls="demo-nav" onClick={()=>setOpen(v=>!v)}>{open?"Close":"Open"} menu</button><nav id="demo-nav" hidden={!open}><ul>{["Overview","Lessons","Assignments","Contact"].map(x=><li key={x}><a href={"#"+x.toLowerCase()}>{x}</a></li>)}</ul></nav></section>}

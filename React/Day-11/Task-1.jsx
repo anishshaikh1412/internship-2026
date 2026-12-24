@@ -1,2 +1,3 @@
-import React,{useEffect,useRef,useState} from "react";function usePrevious(value){const ref=useRef();useEffect(()=>{ref.current=value;},[value]);return ref.current;}
-export default function Task1(){const [count,setCount]=useState(0);const previous=usePrevious(count);return <section className="panel"><h2>Task 1 · Custom usePrevious hook</h2><button className="primary" onClick={()=>setCount(c=>c+1)}>Count: {count}</button><p>Previous value: {previous??"—"}</p></section>;}
+import React,{useEffect,useState} from "react";
+function useWindowWidth(){const [width,setWidth]=useState(window.innerWidth);useEffect(()=>{const update=()=>setWidth(window.innerWidth);window.addEventListener("resize",update);return()=>window.removeEventListener("resize",update)},[]);return width}
+export default function Task1(){const width=useWindowWidth();return <section className="panel"><h2>Custom hook: window width</h2><p>Current viewport width: {width}px</p><p>{width<600?"Small screen":"Large screen"}</p></section>}

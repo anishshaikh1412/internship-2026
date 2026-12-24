@@ -1,2 +1,5 @@
-import React from "react";import {Link} from "react-router-dom";
-export default function Task1(){return <section className="panel"><h2>Task 1 · Router navigation</h2><p>Use Link components to navigate without a full page reload.</p><Link to="/catalogue">Open catalogue</Link></section>;}
+import React from "react";
+import {BrowserRouter,NavLink,Route,Routes,useParams} from "react-router-dom";
+const products=[{id:1,name:"Laptop"},{id:2,name:"Headphones"},{id:3,name:"Keyboard"}];
+function Details(){const {id}=useParams();const p=products.find(x=>x.id===Number(id));return <p>{p?p.name:"Product not found"}</p>}
+export default function Task1(){return <section className="panel"><h2>Catalogue routing demo</h2><BrowserRouter><nav><NavLink to="/">Home</NavLink> · <NavLink to="/catalogue">Catalogue</NavLink></nav><Routes><Route path="/" element={<p>Welcome to the catalogue.</p>}/><Route path="/catalogue" element={<ul>{products.map(p=><li key={p.id}><NavLink to={"/catalogue/"+p.id}>{p.name}</NavLink></li>)}</ul>}/><Route path="/catalogue/:id" element={<Details/>}/></Routes></BrowserRouter></section>}
