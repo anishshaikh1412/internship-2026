@@ -13,3 +13,8 @@
 - [x] Day 11: usePrevious, useWindowWidth, useFetch with skip/transform/refetch, memoized rows and stable callbacks.
 
 Manual-only evidence: run the app and capture the Day 11 React DevTools Profiler comparison locally. Performance timings depend on browser, hardware and production/dev mode; they are deliberately not claimed in this repository.
+
+
+## Separate source files
+
+The day-wise React modules are in `src/days/Day01.jsx` through `src/days/Day11.jsx`. The app exposes them at `/day-wise`; shared routing and app layout remain in `src/App.jsx`.
