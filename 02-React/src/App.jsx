@@ -1,6 +1,7 @@
 import React, { createContext, memo, useCallback, useContext, useEffect, useMemo, useReducer, useState } from "react";
 import { Link, NavLink, Outlet, Route, Routes, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useFetch, usePrevious, useWindowWidth } from "./hooks.js";
+import DayWise from "./DayWise.jsx";
 
 const products = [
   { id: 1, title: "Mechanical Keyboard", category: "Accessories", price: 2499, description: "A compact mechanical keyboard for focused work." },
@@ -38,7 +39,7 @@ function useCart() { const value = useContext(CartContext); if (!value) throw ne
 
 function Layout() {
   const { cart } = useCart();
-  return <><header className="topbar"><Link className="brand" to="/">Internship Lab<span>2026</span></Link><nav><NavLink end to="/">Overview</NavLink><NavLink to="/catalogue">Catalogue</NavLink><NavLink to="/contact">Contact</NavLink></nav><span className="cart-count">Cart · {cart.reduce((n, item) => n + item.quantity, 0)}</span></header><main className="container"><Outlet /></main><footer className="footer">Built with React · Days 1–11 learning workspace</footer></>;
+  return <><header className="topbar"><Link className="brand" to="/">Internship Lab<span>2026</span></Link><nav><NavLink end to="/">Overview</NavLink><NavLink to="/catalogue">Catalogue</NavLink><NavLink to="/contact">Contact</NavLink><NavLink to="/day-wise">Day-wise files</NavLink></nav><span className="cart-count">Cart · {cart.reduce((n, item) => n + item.quantity, 0)}</span></header><main className="container"><Outlet /></main><footer className="footer">Built with React · Days 1–11 learning workspace</footer></>;
 }
 function Home() {
   return <><section className="hero"><p className="eyebrow">FULL-STACK INTERNSHIP · DAYS 01—11</p><h1>Learn it. Build it.<br/><em>Understand it.</em></h1><p className="lead">A working React lab that brings the first eleven learning days together: fundamentals, state, forms, APIs, routing, search, Context, reducers and custom hooks.</p><Link className="primary" to="/catalogue">Explore catalogue <span>→</span></Link></section><section className="day-grid">{[
@@ -92,4 +93,4 @@ function HooksLab(){const [count,setCount]=useState(0);const previous=usePreviou
 function Labs(){return <><section className="page-heading"><p className="eyebrow">DAYS 01–06 + 11</p><h1>Interactive practice labs</h1><p>Small working exercises with controlled state, cleanup, validation and reusable hooks.</p></section><div className="lab-grid"><ProfileCard name="Anish Shaikh" role="BCA · Full-stack learner" location="Vadodara"/><CounterLab/><RenderLab/><ContactForm/><TaskManager/><HooksLab/></div></>;}
 function ContactPage(){const [sent,setSent]=useState(false);const navigate=useNavigate();return <section className="panel"><h1>Contact</h1><p>Contact form validation is demonstrated in the Labs page.</p><button className="primary" onClick={()=>{setSent(true);navigate("/",{state:{message:"Thanks for exploring the internship lab."}});}}>Return home</button>{sent&&<p role="status">Submitted</p>}</section>;}
 function NotFound(){return <section className="panel"><p className="eyebrow">404</p><h1>Page not found</h1><Link to="/">Return to overview</Link></section>;}
-export default function App(){return <Routes><Route element={<Layout/>}><Route index element={<Home/>}/><Route path="catalogue" element={<Catalogue/>}/><Route path="items/:id" element={<ItemDetails/>}/><Route path="cart" element={<CartPage/>}/><Route path="labs" element={<Labs/>}/><Route path="api-lab" element={<ApiLab/>}/><Route path="contact" element={<ContactPage/>}/><Route path="*" element={<NotFound/>}/></Route></Routes>;}
+export default function App(){return <Routes><Route element={<Layout/>}><Route index element={<Home/>}/><Route path="catalogue" element={<Catalogue/>}/><Route path="items/:id" element={<ItemDetails/>}/><Route path="cart" element={<CartPage/>}/><Route path="labs" element={<Labs/>}/><Route path="api-lab" element={<ApiLab/>}/><Route path="contact" element={<ContactPage/>}/><Route path="day-wise" element={<DayWise/>}/><Route path="*" element={<NotFound/>}/></Route></Routes>;}

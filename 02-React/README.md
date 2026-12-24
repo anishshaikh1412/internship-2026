@@ -1,6 +1,6 @@
 # React — Days 1–11 Solutions
 
-This is a Vite + React learning app implementing the practical themes from the supplied Days 1–11 workbook. It is intentionally kept in one cohesive application so the same catalogue, layout, cart and reusable components can be used across lessons.
+This is a Vite + React learning app implementing the practical themes from the supplied Days 1–11 workbook. The main application keeps shared routing and layout, while each practical lesson also has its own standalone JSX module under `src/days/`.
 
 ## Run locally
 ```bash
@@ -48,3 +48,24 @@ npm run preview
 - Day 11's profiler task requires capturing before/after React DevTools Profiler traces on a real browser/device. The code includes a memoized list example, but no profiler measurements or screenshots are fabricated here.
 - The API lab needs internet access and may be rate-limited by GitHub.
 - Tailwind CSS 4 is available through the Vite plugin and stylesheet import; the responsive visual system also uses authored CSS so the examples remain readable and dependency-light.
+
+
+## Separate day-wise files
+
+Each React lesson has a dedicated file:
+
+| Day | File |
+|---|---|
+| 1 | `src/days/Day01.jsx` |
+| 2 | `src/days/Day02.jsx` |
+| 3 | `src/days/Day03.jsx` |
+| 4 | `src/days/Day04.jsx` |
+| 5 | `src/days/Day05.jsx` |
+| 6 | `src/days/Day06.jsx` |
+| 7 | `src/days/Day07.jsx` |
+| 8 | `src/days/Day08.jsx` |
+| 9 | `src/days/Day09.jsx` |
+| 10 | `src/days/Day10.jsx` |
+| 11 | `src/days/Day11.jsx` |
+
+Open the **Day-wise files** link in the app navigation (or visit `/day-wise`) to view the lessons together. `src/App.jsx` remains the shared application shell and route configuration.
