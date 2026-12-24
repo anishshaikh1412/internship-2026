@@ -1,0 +1,2 @@
+import React,{useEffect,useState} from "react";
+export default function Task2(){const [seconds,setSeconds]=useState(0);useEffect(()=>{const id=setInterval(()=>setSeconds(s=>s+1),1000);return()=>clearInterval(id);},[]);return <section className="panel"><h2>Task 2 · useEffect timer</h2><p>Elapsed: <strong>{seconds}</strong> seconds</p><small>The interval is cleaned up when this component unmounts.</small></section>;}

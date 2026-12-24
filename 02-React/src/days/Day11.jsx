@@ -1,5 +1,0 @@
-import React, { memo, useCallback, useMemo, useState } from "react";
-import { usePrevious, useWindowWidth } from "../hooks.js";
-
-const Row=memo(function Row({label,onToggle}){return <li>{label}<button className="text-button" onClick={onToggle}>Toggle</button></li>;});
-export default function Day11(){const [count,setCount]=useState(0);const [query,setQuery]=useState("");const previous=usePrevious(count);const width=useWindowWidth();const rows=useMemo(()=>Array.from({length:100},(_,i)=>`Performance row ${i+1}`).filter(x=>x.toLowerCase().includes(query.toLowerCase())),[query]);const toggle=useCallback(()=>{},[]);return <section className="panel"><h2>Day 11 · Custom hooks and performance</h2><button onClick={()=>setCount(c=>c+1)}>Count: {count}</button><p>Previous: {previous??"—"} · Viewport: {width}px</p><input placeholder="Filter rows" value={query} onChange={e=>setQuery(e.target.value)}/><ul className="plain-list compact">{rows.slice(0,20).map(label=><Row key={label} label={label} onToggle={toggle}/>)}</ul><small>Uses useMemo, useCallback, memo and custom hooks. Capture actual Profiler evidence locally.</small></section>;}

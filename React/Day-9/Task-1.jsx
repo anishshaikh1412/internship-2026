@@ -1,0 +1,2 @@
+import React,{useMemo,useState} from "react";const products=["Keyboard","Mouse","Monitor","USB-C Hub"];
+export default function Task1(){const [query,setQuery]=useState("");const result=useMemo(()=>products.filter(p=>p.toLowerCase().includes(query.toLowerCase())),[query]);return <section className="panel"><h2>Task 1 · Search a list</h2><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search products"/><ul className="plain-list">{result.map(p=><li key={p}>{p}</li>)}</ul></section>;}

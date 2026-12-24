@@ -1,0 +1,2 @@
+import React,{useEffect,useState} from "react";
+export default function Task2(){const [note,setNote]=useState(()=>localStorage.getItem("day5-note")||"");useEffect(()=>{localStorage.setItem("day5-note",note);},[note]);return <section className="panel"><h2>Task 2 · Browser localStorage</h2><label>Saved note<textarea value={note} onChange={e=>setNote(e.target.value)} placeholder="This text persists after refresh"/></label><small>Stored in this browser using localStorage.</small></section>;}

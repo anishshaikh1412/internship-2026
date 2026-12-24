@@ -1,0 +1,2 @@
+import React,{useEffect,useRef,useState} from "react";function usePrevious(value){const ref=useRef();useEffect(()=>{ref.current=value;},[value]);return ref.current;}
+export default function Task1(){const [count,setCount]=useState(0);const previous=usePrevious(count);return <section className="panel"><h2>Task 1 · Custom usePrevious hook</h2><button className="primary" onClick={()=>setCount(c=>c+1)}>Count: {count}</button><p>Previous value: {previous??"—"}</p></section>;}

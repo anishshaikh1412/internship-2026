@@ -1,0 +1,3 @@
+import React,{useState} from "react";
+const people=[{id:1,name:"Asha",status:"Active"},{id:2,name:"Ravi",status:"Away"},{id:3,name:"Neha",status:"Active"}];
+export default function Task2(){const [filter,setFilter]=useState("All");const shown=people.filter(p=>filter==="All"||p.status===filter);return <section className="panel"><h2>Task 2 · Lists and filters</h2><select value={filter} onChange={e=>setFilter(e.target.value)}><option>All</option><option>Active</option><option>Away</option></select><ul className="plain-list">{shown.map(p=><li key={p.id}>{p.name}<small className="pill">{p.status}</small></li>)}</ul>{!shown.length&&<p>No matching people.</p>}</section>;}

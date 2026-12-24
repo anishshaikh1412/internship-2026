@@ -1,0 +1,2 @@
+import React,{createContext,useContext,useState} from "react";const ThemeContext=createContext("light");function ThemeLabel(){const theme=useContext(ThemeContext);return <p>Current shared theme: <strong>{theme}</strong></p>;}
+export default function Task1(){const [theme,setTheme]=useState("light");return <ThemeContext.Provider value={theme}><section className="panel"><h2>Task 1 · Context API</h2><button className="secondary" onClick={()=>setTheme(t=>t==="light"?"dark":"light")}>Toggle theme</button><ThemeLabel/></section></ThemeContext.Provider>;}
