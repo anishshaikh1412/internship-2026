@@ -1,0 +1,4 @@
+// Day 6 coding task 1 — immutable student manager.
+export function createStudentManager(students){const copy=students.map(s=>({...s}));return {names:()=>copy.map(s=>s.name),passed:()=>copy.filter(s=>s.marks>=50),byId:id=>copy.find(s=>s.id===id),average:()=>copy.length?copy.reduce((sum,s)=>sum+s.marks,0)/copy.length:null,sorted:()=>[...copy].sort((a,b)=>b.marks-a.marks),withUpdatedCity:(id,city)=>copy.map(s=>s.id===id?{...s,city}:s)};}
+const manager=createStudentManager([{id:1,name:"Asha",marks:82,city:"Vadodara"},{id:2,name:"Ravi",marks:47},{id:3,name:"Neha",marks:91,city:"Anand"},{id:4,name:"Imran",marks:63,city:"Surat"},{id:5,name:"Meera",marks:76,city:"Ahmedabad"}]);
+console.log(manager.names(),manager.passed(),manager.byId(2),manager.average(),manager.sorted(),manager.withUpdatedCity(2,"Vadodara"));
