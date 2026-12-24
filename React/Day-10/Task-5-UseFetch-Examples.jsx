@@ -1,0 +1,4 @@
+import React from "react";
+import {useFetch} from "./Task-4-UseFetch.jsx";
+export function ProductPage(){const {data,loading,error,refetch}=useFetch("https://dummyjson.com/products?limit=5",{transform:payload=>payload.products});return <section><h2>Products</h2><button onClick={refetch}>Refresh</button>{loading&&<p>Loading products…</p>}{error&&<p role="alert">{error.message}</p>}{data?.map(p=><p key={p.id}>{p.title}</p>)}</section>}
+export function UserPage(){const {data,loading,error}=useFetch("https://dummyjson.com/users?limit=5",{transform:payload=>payload.users});return <section><h2>Users</h2>{loading&&<p>Loading users…</p>}{error&&<p role="alert">{error.message}</p>}{data?.map(u=><p key={u.id}>{u.firstName} {u.lastName}</p>)}</section>}
