@@ -1,0 +1,2 @@
+import React,{useState} from "react";
+export default function Task4(){const [show,setShow]=useState(false);return <section><button onClick={()=>setShow(s=>!s)}>{show?"Hide Message":"Show Message"}</button>{show&&<p>Hello from React state.</p>}</section>;}

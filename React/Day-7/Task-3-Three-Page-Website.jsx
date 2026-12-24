@@ -1,0 +1,4 @@
+import React from "react";
+import {BrowserRouter,Routes,Route,NavLink,Outlet} from "react-router-dom";
+function Layout(){return <><nav><NavLink to="/">Home</NavLink> | <NavLink to="/about">About</NavLink> | <NavLink to="/contact">Contact</NavLink></nav><Outlet/><footer>Internship 2026</footer></>}
+export default function Task3(){return <BrowserRouter><Routes><Route element={<Layout/>}><Route index element={<h2>Home</h2>}/><Route path="about" element={<h2>About</h2>}/><Route path="contact" element={<h2>Contact</h2>}/><Route path="*" element={<h2>404 Not Found</h2>}/></Route></Routes></BrowserRouter>;}

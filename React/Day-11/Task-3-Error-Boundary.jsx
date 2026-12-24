@@ -1,0 +1,3 @@
+import React from "react";
+export class ErrorBoundary extends React.Component{constructor(p){super(p);this.state={error:null}}static getDerivedStateFromError(error){return {error}}componentDidCatch(error,info){console.error(error,info)}render(){return this.state.error?<section role="alert"><h2>Something went wrong</h2><p>{this.state.error.message}</p><button onClick={()=>this.setState({error:null})}>Retry</button></section>:this.props.children}}
+function Demo(){return <p>Child rendered safely inside an error boundary.</p>}export default function Task3(){return <section><h2>Error Boundary</h2><ErrorBoundary><Demo/></ErrorBoundary></section>;}

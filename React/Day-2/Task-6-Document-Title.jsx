@@ -1,0 +1,2 @@
+import React,{useEffect,useState} from "react";
+export default function Task6(){const [count,setCount]=useState(0);useEffect(()=>{document.title="Counter: "+count;},[count]);return <section><h2>{count}</h2><button onClick={()=>setCount(c=>c+1)}>Increase</button><button onClick={()=>setCount(0)}>Reset</button></section>;}

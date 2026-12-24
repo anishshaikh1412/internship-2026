@@ -1,0 +1,2 @@
+import React,{useState} from "react";
+export default function Task5(){const [value,setValue]=useState("");return <section><h2>Character Counter</h2><textarea maxLength={100} value={value} onChange={e=>setValue(e.target.value)}/><p>{value.length}/100</p>{value.length>=80&&<small>80% of the limit reached</small>}</section>;}

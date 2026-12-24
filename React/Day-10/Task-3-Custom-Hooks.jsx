@@ -1,0 +1,3 @@
+import React,{useEffect,useRef,useState} from "react";
+export function usePrevious(value){const ref=useRef();useEffect(()=>{ref.current=value},[value]);return ref.current;}export function useWindowWidth(){const [width,setWidth]=useState(window.innerWidth);useEffect(()=>{const update=()=>setWidth(window.innerWidth);window.addEventListener("resize",update);return()=>window.removeEventListener("resize",update)},[]);return width;}
+export default function Task3(){const [count,setCount]=useState(0),previous=usePrevious(count),width=useWindowWidth();return <section><h2>Custom Hooks</h2><button onClick={()=>setCount(c=>c+1)}>Count {count}</button><p>Previous: {previous??"—"}</p><p>{width<600?"Mobile":width<1024?"Tablet":"Desktop"} ({width}px)</p></section>;}

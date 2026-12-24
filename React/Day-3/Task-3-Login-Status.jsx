@@ -1,0 +1,2 @@
+import React from "react";
+export default function Task3({isLoggedIn=false}){return <section><h2>{isLoggedIn?"Welcome back!":"Please log in."}</h2><button>{isLoggedIn?"Dashboard":"Log in"}</button></section>;}

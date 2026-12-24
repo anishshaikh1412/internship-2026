@@ -1,0 +1,2 @@
+import React,{useState} from "react";
+export default function Task5(){const [name,setName]=useState("");return <section><input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/><p>{name.trim()?"Hello, "+name:"Please enter your name"}</p><small>Characters: {name.length}</small></section>;}
